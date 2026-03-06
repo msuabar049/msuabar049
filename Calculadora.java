@@ -1,69 +1,54 @@
-/*
- * This is a class that performs basic operations.
- * @param numero1 The first number of the operation.
- * @param numero2 The second number of the operation.
- * @param operacion The operation to be performed.
- * @return The result of the operation.
- * @see Calculadora
- * @msuabar049
- */
 public class Calculadora {
-    private int numero1;
-    private int numero2;
-    private double resultado;
-    private String operacion;
-    
-    /* 
-     * This is the constructor of the class.
-     * @param numero1 The first number of the operation.
-     * @param numero2 The second number of the operation.
-     * @param operacion The operation to be performed.
-     * @see Calculadora
-     * @msuabar049
-    */
-    public Calculadora(int numero1, int numero2, String operacion) {
-        this.numero1 = numero1;
-        this.numero2 = numero2;
-        this.operacion = operacion;
+
+    private int num1;
+    private int num2;
+
+    // Constructor
+    public Calculadora(int num1, int num2) {
+        this.num1 = num1;
+        this.num2 = num2;
     }
 
-    //Realiza la operación
-    public void realizarOperacion() {
-        switch (operacion) {
-            case "+":
-                suma();
-                break;
-            case "-":
-                resta();
-                break;
-            case "*":
-                multiplicacion();
-                break;
-            case "/":
-                division();
-                break;
+    // Método para seleccionar la operación
+    public int realizarOperacion(String operacion) {
+        switch (operacion.toLowerCase()) {
+            case "suma":         return suma();
+            case "resta":        return resta();
+            case "multiplicar":  return multiplicar();
+            case "dividir":      return dividir();
+            case "modulo":       return modulo();
             default:
-                System.out.println("Operación no válida");
+                System.out.println("Operación no reconocida.");
+                return 0;
         }
     }
 
-    private void suma() {
-        resultado = numero1 + numero2;
+    public int suma() {
+        return num1 + num2;
     }
 
-    private void resta() {
-        resultado = numero1 - numero2;
-    }
-  
-    private void multiplicacion() {
-        resultado = numero1 * numero2;
+    public int resta() {
+        return num1 - num2;
     }
 
-    private void division() {
-        resultado = numero1 / numero2;
+    public int multiplicar() {
+        return num1 * num2;
     }
 
-    public double getResultado() {
-        return resultado;
+    public int dividir() {
+        if (num2 == 0) {
+            System.out.println("Error: división entre cero.");
+            return 0;
+        }
+        return num1 / num2;
+    }
+
+    public int modulo() {
+        if (num2 == 0) {
+            System.out.println("Error: módulo entre cero.");
+            return 0;
+        }
+        return num1 % num2;
     }
 }
+
