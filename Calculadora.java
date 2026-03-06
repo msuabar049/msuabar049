@@ -66,4 +66,8 @@ public class Calculadora {
     public double getResultado() {
         return resultado;
     }
+
+    public int modulo() {
+    return this.numero1 % this.numero2;
+    }
 }
